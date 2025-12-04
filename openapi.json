@@ -1,0 +1,59 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Quotes15",
+    "version": "1.0.0",
+    "description": "RapidAPI: martin.svoboda/quotes15"
+  },
+  "servers": [
+    {
+      "url": "https://quotes15.p.rapidapi.com"
+    }
+  ],
+  "paths": {
+    "/quotes/random/": {
+      "get": {
+        "summary": "Random quote",
+        "description": "Return random quote",
+        "operationId": "random_quote",
+        "parameters": [
+          {
+            "name": "language_code",
+            "in": "query",
+            "required": false,
+            "description": "Default en",
+            "schema": {
+              "type": "string",
+              "default": null,
+              "enum": null
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-RapidAPI-Key"
+      }
+    }
+  },
+  "security": [
+    {
+      "ApiAuth": []
+    }
+  ]
+}
